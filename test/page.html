@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Scan & Copy · test page</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 0; color: #18181b; background: #fafafa; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 24px 60vh; }
+  section { background: #fff; border: 1px solid #e4e4e7; border-radius: 12px; padding: 20px 24px; margin: 0 0 24px; }
+  h1 { font-size: 22px; } h2 { font-size: 16px; margin: 0 0 4px; } p { margin: 0 0 12px; color: #52525b; }
+  .row { display: flex; gap: 48px; align-items: center; flex-wrap: wrap; }
+  iframe { border: 1px dashed #a1a1aa; width: 260px; height: 260px; }
+  .blank { height: 100vh; display: grid; place-items: center; color: #a1a1aa; }
+  code { background: #f4f4f5; padding: 1px 5px; border-radius: 4px; }
+</style>
+<main>
+  <h1>QR Scan & Copy: test page</h1>
+  <p>Run <code>npm run fixtures</code> first. After each scan, check the clipboard with <code>pbpaste</code>.</p>
+
+  <section id="single">
+    <h2>1 · One QR code</h2>
+    <p>Press <b>Alt+Shift+Q</b>: the cursor becomes a crosshair and the code is outlined with its link. Click it or press <b>Enter</b>. Expected: <code>https://example.com/hello?ref=qr-scan</code> is copied.</p>
+    <img src="fixtures/link.png" alt="QR link">
+  </section>
+
+  <section id="double">
+    <h2>2 · Two QR codes</h2>
+    <p>Press <b>Alt+Shift+Q</b>. Expected: both are outlined with their links; click one or press 1 or 2. Dragging a box around both does the same.</p>
+    <div class="row"><img src="fixtures/a.png" alt="QR a"><img src="fixtures/b.png" alt="QR b"></div>
+  </section>
+
+  <section id="tiny">
+    <h2>3 · Tiny QR code (1 px per module)</h2>
+    <p>Right-click it → <b>Scan QR code</b>, or press <b>Alt+Shift+Q</b> and click it or drag around it. Expected: <code>https://example.com/tiny</code>.</p>
+    <img src="fixtures/tiny.png" alt="tiny QR">
+  </section>
+
+  <section id="wifi">
+    <h2>4 · Not a URL (Wi-Fi)</h2>
+    <p>Expected: the raw <code>WIFI:…</code> text is copied, and clicking the toast does not open a tab.</p>
+    <img src="fixtures/wifi.png" alt="QR wifi">
+  </section>
+
+  <section id="frame">
+    <h2>5 · Inside an iframe</h2>
+    <p>Press <b>Alt+Shift+Q</b> and click its outline (or drag around it), or right-click it. Expected: the link is copied.</p>
+    <iframe srcdoc='<body style="margin:0;display:grid;place-items:center;height:100vh"><img src="fixtures/link.png" width="220"></body>'></iframe>
+  </section>
+
+  <section class="blank" id="blank">Scroll here so no QR code is visible, then press <b>Alt+Shift+Q</b>. Expected: crosshair with the hint "No QR code found".</section>
+</main>

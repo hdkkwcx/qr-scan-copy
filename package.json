@@ -9,7 +9,8 @@
     "icons": "node scripts/icons.mjs",
     "fixtures": "node test/fixtures.mjs",
     "test": "node test/fixtures.mjs && node --test test/decode.test.mjs",
-    "e2e": "node test/fixtures.mjs && node test/e2e.mjs"
+    "e2e": "node test/fixtures.mjs && node test/e2e.mjs",
+    "package": "node scripts/package.mjs"
   },
   "devDependencies": {
     "playwright": "^1.66.0",
